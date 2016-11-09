@@ -20,11 +20,11 @@ Tyler Duddy and Yutong He
 
 ### Timeline
 
-1. November 18^t^h:
+1. November 18$^{th}$:
    * Test Cases
       * We will write test cases for the orbits, meaning various inital conditions for the planet in the system
       
-2. December 9^t^h
+2. December 9$^{th}$
    * Calculations
       * We will hopefully have the final code for both the orbits and the habitability of the planets
      
