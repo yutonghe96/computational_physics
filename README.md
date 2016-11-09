@@ -1,1 +1,17 @@
 # Ternary-System-Orbit
+PHYS 1321 Final Project
+Tyler Duddy and Yutong He
+
+----
+
+1. We hope to design and simulate two types of Ternary Star Systems
+    * One with a figure 8 orbit as seen in Homework 8.
+    * One that is more like a binary system where one of the stars itself is a binary system.
+2. We want to find out what different stable (or unstable) planetary orbits will look like in these two systems.
+    * We will try to solve for the Lagrange Points to figure these out.
+    * We will use either `RK4`, `ODEint` or the `Velocity Verlet` method to integrate the differential equations
+3. Our current guess is that most orbits inside the system will be unstable, but a planet far outside the system could have a stable orbit around the center of mass in a large circle.
+   * by inside the system, we mean any planet that is closer to the center of mass than the furthest star
+4. We may try to establish a co-rotating frame dentered around either one of the stars, or the center of mass for the system in order to simplify the calculations and the visualizations.
+5. We will also try to find out if that planet is habitable using simplified versions of equations on habitable planets.
+6. If we are able to get the system to work cleanly, we should be able to implement a 3D component fairly simply using `vpython`.
