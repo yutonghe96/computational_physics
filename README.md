@@ -1,3 +1,8 @@
+### Project Name and link to the repository
+
+Ternary System Orbit, https://github.com/pitt1321/Ternary-System-Orbit : Tyler Duddy, Yutong He
+
+---
 # Ternary-System-Orbit
 PHYS 1321 Final Project
 Tyler Duddy and Yutong He
