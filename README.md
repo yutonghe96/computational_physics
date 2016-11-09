@@ -15,3 +15,16 @@ Tyler Duddy and Yutong He
 4. We may try to establish a co-rotating frame dentered around either one of the stars, or the center of mass for the system in order to simplify the calculations and the visualizations.
 5. We will also try to find out if that planet is habitable using simplified versions of equations on habitable planets.
 6. If we are able to get the system to work cleanly, we should be able to implement a 3D component fairly simply using `vpython`.
+
+---
+
+### Timeline
+
+1. November 18^t^h:
+   * Test Cases
+      * We will write test cases for the orbits, meaning various inital conditions for the planet in the system
+      
+2. December 9^t^h
+   * Calculations
+      * We will hopefully have the final code for both the orbits and the habitability of the planets
+     
