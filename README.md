@@ -33,3 +33,12 @@ Tyler Duddy and Yutong He
    * Calculations
       * We will hopefully have the final code for both the orbits and the habitability of the planets
      
+---
+
+### Things to Learn
+
+* Co-Rotating frames
+   * Maybe even the solutions to Problem 6 from homework 8 would be helpful
+* Consider the Velocity Verlet method or RK4
+   * or we could stick with the ODEint method
+   * but it seems like people online use velcoity verlet
