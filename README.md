@@ -8,6 +8,20 @@ PHYS 1321 Final Project
 Tyler Duddy and Yutong He
 
 ----
+## Current Project Progress: (as of 11/18/2016)
+We don't have any "test cases" per se, but we still made a lot of progress today/this week
+
+We've realized the difficulty in finding the orbit of a planet anywhere inside the radius of the outermost star in a ternary system orbit, so we've pivoted a little in terms of path.
+
+We now plan to simulate the orbit of a planet outside the system, orbiting the same center of mass, and to that end find the habitable zone for a planet by finding the habitable zone from all 3 stars individually and then finding the overlap.
+
+So far we've managed to:
+* Simulate a variety of Ternary Orbits
+* Simulate a planet orbiting that central center of mass
+
+We'll continue work over the weekend
+
+---
 
 1. We hope to design and simulate two types of Ternary Star Systems
     * One with a figure 8 orbit as seen in Homework 8.
@@ -39,6 +53,9 @@ Tyler Duddy and Yutong He
 
 * Co-Rotating frames
    * Maybe even the solutions to Problem 6 from homework 8 would be helpful
+   * UPDATE (11/18): I don't think we'll be using Co-Rotating Frames
 * Consider the Velocity Verlet method or RK4
    * or we could stick with the ODEint method
    * but it seems like people online use velcoity verlet
+   * UPDATE (11/18): it looks like we'll use ODEint
+
