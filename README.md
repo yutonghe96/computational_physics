@@ -19,7 +19,9 @@ So far we've managed to:
 * Simulate a variety of Ternary Orbits
 * Simulate a planet orbiting that central center of mass
 
-We'll continue work over the weekend
+## Update as of 11/21
+
+In order to plot the habitable zone of three stars, we'll want to find the places where the flux on an earth sized planet would allow that planet to stay at a habitable temperature. 
 
 ---
 
