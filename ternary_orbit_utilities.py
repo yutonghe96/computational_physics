@@ -17,7 +17,7 @@ L = 3.84 * 10**26 # J/s, Luminosity for a sun like star
 d = 1.49*10**11 # m, 1 AU in meters
 d *= 4 # testing constant to move planet further
 
-G = M1 = M2 = M3 = 1
+G = 1
 a = 0.15 # reflectivity for a mars type planet
 
 atm_transmission = 0.48 # fraction of energy allowed by the atmosphere
