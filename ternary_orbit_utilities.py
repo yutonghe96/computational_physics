@@ -1,3 +1,4 @@
+from __future__ import division
 import numpy as np
 from math import *
 import matplotlib.pyplot as plt
@@ -5,7 +6,7 @@ from pylab import *
 import scipy.optimize
 from scipy import integrate
 from mpl_toolkits.mplot3d import Axes3D
-from __future__ import division
+
 
 stef_boltz = 5.6703*10**-8 #J/s*m^2*K^4
 
