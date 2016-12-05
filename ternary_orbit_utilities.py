@@ -36,6 +36,7 @@ def energy_emitted_planet_s(elapsed_time):
     return(emmisivity*stef_boltz*a_planet*((del_temp_s * elapsed_time))*atm_transmission)
 
 def orbit_odes(parameter,t):
+    G = 1
     [x1,x2,x3 , y1,y2,y3 , vx1,vx2,vx3 , vy1,vy2,vy3 , x4,y4,vx4,vy4]=parameter
 
     alpha=(np.sqrt(((x2-x1)**2+(y2-y1)**2)))**(3.0)
