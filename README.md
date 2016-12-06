@@ -8,20 +8,22 @@ PHYS 1321 Final Project
 Tyler Duddy and Yutong He
 
 ----
-## Current Project Progress: (as of 11/18/2016)
-We don't have any "test cases" per se, but we still made a lot of progress today/this week
+## File Explanations:
 
-We've realized the difficulty in finding the orbit of a planet anywhere inside the radius of the outermost star in a ternary system orbit, so we've pivoted a little in terms of path.
+* Ternary Orbit Final Code.ipynb
+   * Contains code to execute all of our plots, drawing only on functions imported from ternary_orbit_utilities.py
+* Working Final Project Code.ipynb
+   * Exactly the same as Ternary Orbit Final Code.ipynb, but has all of the functions explicitly in the notebook.
+* Tyler_Duddy_Final_Proj_Code.ipynb and Yutong He Final Project Code.ipynb
+   * Contain some functions and markdown cells where you can see the thought processes evolve, but not really useful for seeing what we've accomplished.
+* ternary_orbit_utilities.py
+   * Contains all of the imports and functions needed to plot orbits, find distances, and plot surface temperatures.
+   
+----
+## Update as of 12/5
 
-We now plan to simulate the orbit of a planet outside the system, orbiting the same center of mass, and to that end find the habitable zone for a planet by finding the habitable zone from all 3 stars individually and then finding the overlap.
-
-So far we've managed to:
-* Simulate a variety of Ternary Orbits
-* Simulate a planet orbiting that central center of mass
-
-## Update as of 11/21
-
-In order to plot the habitable zone of three stars, we'll want to find the places where the flux on an earth sized planet would allow that planet to stay at a habitable temperature. 
+* We've gotten code to reliably plot the surface temperature of the planet as a function of distance
+* We still need to run some test cases to show it being realisitc
 
 ---
 
@@ -61,3 +63,5 @@ In order to plot the habitable zone of three stars, we'll want to find the place
    * but it seems like people online use velcoity verlet
    * UPDATE (11/18): it looks like we'll use ODEint
 
+#### Update on "Things to Learn":
+   Turns out we didn't end up using any of these things
