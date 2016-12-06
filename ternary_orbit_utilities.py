@@ -36,7 +36,6 @@ def energy_emitted_planet_s(elapsed_time):
     return(emmisivity*stef_boltz*a_planet*((del_temp_s * elapsed_time))*atm_transmission)
 
 def orbit_odes(parameter,t):
-    G = 1
     [x1,x2,x3 , y1,y2,y3 , vx1,vx2,vx3 , vy1,vy2,vy3 , x4,y4,vx4,vy4]=parameter
 
     alpha=(np.sqrt(((x2-x1)**2+(y2-y1)**2)))**(3.0)
@@ -51,18 +50,18 @@ def orbit_odes(parameter,t):
     dy2dt=vy2
     dy3dt=vy3
 
-    dvx1dt=G*M2*(x2-x1)/alpha+G*M3*(x3-x1)/beta
-    dvx2dt=G*M1*(x1-x2)/alpha+G*M3*(x3-x2)/gamma
-    dvx3dt=G*M1*(x1-x3)/beta+G*M2*(x2-x3)/gamma
+    dvx1dt=1*M2*(x2-x1)/alpha+1*M3*(x3-x1)/beta
+    dvx2dt=1*M1*(x1-x2)/alpha+1*M3*(x3-x2)/gamma
+    dvx3dt=1*M1*(x1-x3)/beta+1*M2*(x2-x3)/gamma
 
-    dvy1dt=G*M2*(y2-y1)/alpha+G*M3*(y3-y1)/beta
-    dvy2dt=G*M1*(y1-y2)/alpha+G*M3*(y3-y2)/gamma
-    dvy3dt=G*M1*(y1-y3)/beta+G*M2*(y2-y3)/gamma
+    dvy1dt=1*M2*(y2-y1)/alpha+1*M3*(y3-y1)/beta
+    dvy2dt=1*M1*(y1-y2)/alpha+1*M3*(y3-y2)/gamma
+    dvy3dt=1*M1*(y1-y3)/beta+1*M2*(y2-y3)/gamma
 
     dx4dt=vx4
     dy4dt=vy4
-    dvx4dt=-G*(M1+M2+M3)*x4/(np.sqrt(x4**2+y4**2)**3)
-    dvy4dt=-G*(M1+M2+M3)*y4/(np.sqrt(x4**2+y4**2)**3)
+    dvx4dt=-1*(M1+M2+M3)*x4/(np.sqrt(x4**2+y4**2)**3)
+    dvy4dt=-1*(M1+M2+M3)*y4/(np.sqrt(x4**2+y4**2)**3)
 
     return np.array([dx1dt,dx2dt,dx3dt , dy1dt,dy2dt,dy3dt , dvx1dt,dvx2dt,dvx3dt , dvy1dt,dvy2dt,dvy3dt , \
                      dx4dt,dy4dt,dvx4dt,dvy4dt])
