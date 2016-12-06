@@ -6,23 +6,23 @@ import scipy.optimize
 from scipy import integrate
 
 
-stef_boltz = 5.6703*10**-8 #J/s*m^2*K^4
+stef_boltz = 5.6703*10**-8     #J/s*m^2*K^4
 
-r_planet = (6.37*10**6) # meters for an earth sized planet
-a_planet = (np.pi*r_planet**2) #m^2, side facing the stars
+r_planet = (6.37*10**6)        # meters for an earth sized planet
+a_planet = (np.pi*r_planet**2) # m^2, side facing the stars
 
 L = 3.84 * 10**26 # J/s, Luminosity for a sun like star
-d = 1.49*10**11 # m, 1 AU in meters
-d *= 4 # testing constant to move planet further
+d = 1.49*10**11   # m, 1 AU in meters
+d *= 1            # testing constant to move planet further
 
 G = 1
 M1 = M2 = M3 = 1
-a = 0.15 # reflectivity for a mars type planet
+a = 0.15          # reflectivity for a mars type planet
 
 atm_transmission = 0.48 # fraction of energy allowed by the atmosphere
-spec_heat = 840 # Spec_heat of basalt rock, like mars
-emmisivity = 0.72 # for Basalt rock
-rho = 3000 # kg/m^3 for basalt rock
+spec_heat = 840         # Spec_heat of basalt rock, like mars
+emmisivity = 0.72       # for Basalt rock
+rho = 3000              # kg/m^3 for basalt rock
 
 mass = rho * (4/3) * np.pi * (r_planet**2 - (r_planet-10)**2) # kg, mass of basalt to be heated
 flux = L / (4*np.pi*d**2)
@@ -70,8 +70,6 @@ def t_eq(d):
     return (L*(1-a)/(16*stef_boltz*np.pi*d**2))**(.25)
 
 def plot_orbits(planet_initial_distance=8, planet_initial_vx=0.6, orbit_style=0):
-    t_final = 10**4
-
     period=np.array([6.324449,6.235641,7.003907,63.534541,21.270975,21.270975,\
                      21.270975,28.670278,25.840618,13.865763,\
                      55.501762,17.328370,10.962563,55.789829,54.207599])
@@ -95,7 +93,7 @@ def plot_orbits(planet_initial_distance=8, planet_initial_vx=0.6, orbit_style=0)
 
     vx01,vx02,vx03=p1[orbit_style],p1[orbit_style],-2*p1[orbit_style]
     vy01,vy02,vy03=p2[orbit_style],p2[orbit_style],-2*p2[orbit_style]
-    t=np.linspace(0.0,7*period[orbit_style],t_final)
+    t=np.linspace(0.0,14*period[orbit_style],10**4)
 
     vx04,vy04=planet_initial_vx,0
 
@@ -135,8 +133,6 @@ def plot_orbits(planet_initial_distance=8, planet_initial_vx=0.6, orbit_style=0)
     plt.show()
 
 def return_orbital_distances(planet_initial_distance=8, planet_initial_vx=0.6, orbit_style=0):
-    t_final = 10**4
-
     period=np.array([6.324449,6.235641,7.003907,63.534541,21.270975,21.270975,\
                      21.270975,28.670278,25.840618,13.865763,\
                      55.501762,17.328370,10.962563,55.789829,54.207599])
@@ -161,7 +157,7 @@ def return_orbital_distances(planet_initial_distance=8, planet_initial_vx=0.6, o
     vx01,vx02,vx03=p1[orbit_style],p1[orbit_style],-2*p1[orbit_style]
     vy01,vy02,vy03=p2[orbit_style],p2[orbit_style],-2*p2[orbit_style]
     
-    t=np.linspace(0.0,7*period[orbit_style],10**4)
+    t=np.linspace(0.0,14*period[orbit_style],10**4)
 
     vx04,vy04 = planet_initial_vx, 0
 
