@@ -8,22 +8,22 @@ from scipy import integrate
 from mpl_toolkits.mplot3d import Axes3D
 
 
-stef_boltz = 5.6703*10**-8 #J/s*m^2*K^4
+stef_boltz = 5.6703*10**-8 #J /s*m^2*K^4
 
-r_planet = (6.37*10**6) # meters for an earth sized planet
-a_planet = (np.pi*r_planet**2) #m^2, side facing the stars
+r_planet = (6.37*10**6)        # meters for an earth sized planet
+a_planet = (np.pi*r_planet**2) # m^2, side facing the stars
 
 L = 3.84 * 10**26 # J/s, Luminosity for a sun like star
-d = 1.49*10**11 # m, 1 AU in meters
-d *= 4 # testing constant to move planet further
+d = 1.49*10**11   # m, 1 AU in meters
+d *= 4            # testing constant to move planet further
 
-G = 1
+G = 1    # Gravitational constant, 1 for simplicity
 a = 0.15 # reflectivity for a mars type planet
 
 atm_transmission = 0.48 # fraction of energy allowed by the atmosphere
-spec_heat = 840 # Spec_heat of basalt rock, like mars
-emmisivity = 0.72 # for Basalt rock
-rho = 3000 # kg/m^3 for basalt rock
+spec_heat = 840         # Spec_heat of basalt rock, like mars
+emmisivity = 0.72       # for Basalt rock
+rho = 3000              # kg/m^3 for basalt rock
 
 mass = rho * (4/3) * np.pi * (r_planet**2 - (r_planet-10)**2) # kg, mass of basalt to be heated
 flux = L / (4*np.pi*d**2)
@@ -71,6 +71,19 @@ def t_eq(d):
     return (L*(1-a)/(16*stef_boltz*np.pi*d**2))**(.25)
 
 def plot_orbits(planet_initial_distance=8, planet_initial_vx=0.6):
+	"""
+	Plots the orbit of a planet around a given ternary star system.
+
+	Inputs
+	------
+	planet_initial_distance, int (default 8). The distance from the center of mass to the planet in AU
+	planet_initial_vx,       int (default 0.6). The initial x component of the planets velocity.
+
+	Returns
+	-------
+	A 2D plot of the planets orbit around a ternary system
+	"""
+
     t_final = 10**4
 
     period=np.array([55.501762])
