@@ -129,7 +129,7 @@ def plot_orbits(planet_initial_distance=8, planet_initial_vx=0.6, orbit_style=0)
     plt.ylabel("Y")
     plt.grid(True)
     plt.axis("equal")
-    plt.legend(bbox_to_anchor=(1.3,1),numpoints=1)
+    plt.legend(bbox_to_anchor=(1.35,1),numpoints=1)
     plt.show()
 
 def return_orbital_distances(planet_initial_distance=8, planet_initial_vx=0.6, orbit_style=0):
