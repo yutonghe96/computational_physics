@@ -17,7 +17,8 @@ d *= 1            # testing constant to move planet further
 
 G = 1
 M1 = M2 = M3 = 1
-a = 0.15          # reflectivity for a mars type planet
+a = 0.15           # reflectivity for a mars type planet
+k = 0.85          # atmospheric transmission constanst for earth like atmosphere
 
 atm_transmission = 0.48 # fraction of energy allowed by the atmosphere
 spec_heat = 840         # Spec_heat of basalt rock, like mars
@@ -67,7 +68,7 @@ def orbit_odes(parameter,t):
                      dx4dt,dy4dt,dvx4dt,dvy4dt])
 
 def t_eq(d):
-    return (L*(1-a)/(16*stef_boltz*np.pi*d**2))**(.25)
+    return ((k)*L*(1-a)/(16*stef_boltz*np.pi*d**2))**(.25)
 
 def plot_orbits(planet_initial_distance=8, planet_initial_vx=0.6, orbit_style=0):
     period=np.array([6.324449,6.235641,7.003907,63.534541,21.270975,21.270975,\
