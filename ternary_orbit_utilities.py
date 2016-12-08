@@ -136,7 +136,7 @@ def return_orbital_distances(planet_initial_distance=8, planet_initial_vx=0.6, o
     period=np.array([6.324449,6.235641,7.003907,63.534541,21.270975,21.270975,\
                      21.270975,28.670278,25.840618,13.865763,\
                      55.501762,17.328370,10.962563,55.789829,54.207599])
-
+    
     p1=np.array([0.347111,0.306893,0.392955,0.184279,0.080584,0.083300,\
                  0.464445,0.439166,0.383444,0.405916,\
                  0.559064,0.513938,0.282699,0.416822,0.417343])
@@ -177,11 +177,16 @@ def return_orbital_distances(planet_initial_distance=8, planet_initial_vx=0.6, o
         dist_2=np.sqrt((x4-x2)**2+(y4-y2)**2)*1.49E11
         dist_3=np.sqrt((x4-x3)**2+(y4-y3)**2)*1.49E11
 
-    return(dist_1, dist_2, dist_3)
+    return(dist_1, dist_2, dist_3, period)
 
 
-def plot_planet_temp(dist_1,dist_2,dist_3):
-    t = np.linspace(0, len(dist_1),10**4)
+def plot_planet_temp(dist_1,dist_2,dist_3, orbit_style=0):
+    period=np.array([6.324449,6.235641,7.003907,63.534541,21.270975,21.270975,\
+                     21.270975,28.670278,25.840618,13.865763,\
+                     55.501762,17.328370,10.962563,55.789829,54.207599])
+
+    
+    t = np.linspace(0, 14*period[orbit_style],10**4)
     low_temp = np.ones_like(t)*274  # 1c or 34f
     high_temp = np.ones_like(t)*303 # 40c or 86F
 
@@ -197,7 +202,7 @@ def plot_planet_temp(dist_1,dist_2,dist_3):
 
     plt.plot(t, t_total, lw=2, label = "planet surface temp")
 
-    plt.xlabel("Time [y]")
+    plt.xlabel("Time [s]")
     plt.ylabel("Planet's Surface Temp [K]")
     plt.title("Identifying the Habitable Zone")
 
