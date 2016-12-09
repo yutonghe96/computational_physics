@@ -35,6 +35,24 @@ def energy_emitted_planet_s(elapsed_time):
     return(emmisivity*stef_boltz*a_planet*((del_temp_s * elapsed_time))*atm_transmission)
 
 def orbit_odes(parameter,t):
+    '''
+    This is our orbital function containing all ODEs that need to be
+    integrated to solve for the orbital paths of all objects. 
+
+    Inputs
+    -------
+    parameter : a np.array containing 16 elements, initial x,y postion 
+                and x,y velocities for each object in question.
+
+    t         : an np.array contianing the initial and final times, and the time
+                step to be used. We recommend using np.linspace(0, n*period, 10000),
+                where n is the number of periods for the stellar evolution that you
+                want to have data for.
+
+    Returns
+    -------
+    A 16 element np.array ready to be passed in to scipy's ODEint function
+    '''
     G = 1
     [x1,x2,x3 , y1,y2,y3 , vx1,vx2,vx3 , vy1,vy2,vy3 , x4,y4,vx4,vy4]=parameter
 
@@ -67,9 +85,46 @@ def orbit_odes(parameter,t):
                      dx4dt,dy4dt,dvx4dt,dvy4dt])
 
 def t_eq(d):
+    '''
+    A function to return the surface equilibrium temperature
+    of a planet as a function of its distance to the source
+    star.
+
+    Inputs
+    -------
+    d : an int, float, list, or np.array, the distance from the planet
+    to the source star.
+
+    Returns:
+    --------
+    t_eq : an int, float, list, or np.array, depending on the data type
+    of the input, d. This is the equlibrium temperature.
+    '''
     return (L*(1-a)/(16*stef_boltz*np.pi*d**2))**(.25)
 
 def plot_orbits(planet_initial_distance=8, planet_initial_vx=0.6, orbit_style=0):
+    '''
+    This will plot the stars' orbits in 2D, with the planet's orbit
+    around it. It contains information neccessary to simulate any 
+    of the 16 orbits we found, using the orbit_style parameter.
+
+    Inputs:
+    --------
+    planet_initial_distance: default 8. An int or float referring to planet's initial
+    distance in AU from the center of mass of the system in the y direction.
+
+    planet_initial_vx: default 0.6. An int or float referring to the planet's
+    initial velocity in AU/s in the positive x direction. 
+
+    orbit_style: default 0. An int referring to the index of the orbit type you
+    wish to simulate. the orbital type reference can be found in the README file
+
+
+    Returns:
+    --------
+    A plot of the star's orbital trajectories, titled with the orbital style.
+
+    '''
     period=np.array([6.324449,6.235641,7.003907,63.534541,21.270975,21.270975,\
                      21.270975,28.670278,25.840618,13.865763,\
                      55.501762,17.328370,10.962563,55.789829,54.207599])
@@ -133,6 +188,25 @@ def plot_orbits(planet_initial_distance=8, planet_initial_vx=0.6, orbit_style=0)
     plt.show()
 
 def return_orbital_distances(planet_initial_distance=8, planet_initial_vx=0.6, orbit_style=0):
+    '''
+    A function to determine the distance to a planet, numerically, at every time step
+    from each individual star in a ternary orbit.
+
+    Inputs:
+    --------
+    planet_initial_distance: default 8. An int or float referring to planet's initial
+    distance in AU from the center of mass of the system in the y direction.
+
+    planet_initial_vx: default 0.6. An int or float referring to the planet's
+    initial velocity in AU/s in the positive x direction. 
+
+    orbit_style: default 0. An int referring to the index of the orbit type you
+    wish to simulate. the orbital type reference can be found in the README file
+
+    Returns:
+    --------
+    dist_1: a list of distances corresponding to different time steps
+    '''
     period=np.array([6.324449,6.235641,7.003907,63.534541,21.270975,21.270975,\
                      21.270975,28.670278,25.840618,13.865763,\
                      55.501762,17.328370,10.962563,55.789829,54.207599])
@@ -214,3 +288,9 @@ def max_min_temp(dist_1,dist_2,dist_3):
     max_temp = max((t_eq(dist_1)+t_eq(dist_2)+t_eq(dist_3)))
     min_temp = min((t_eq(dist_1)+t_eq(dist_2)+t_eq(dist_3)))
     return(max_temp,min_temp)
+
+
+
+
+
+    
